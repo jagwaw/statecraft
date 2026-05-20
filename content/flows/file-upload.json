@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "flow": {
+    "id": "file_upload",
+    "name": "File upload",
+    "description": "Select, upload, and recover from failures without losing context.",
+    "version": 1,
+    "initialStateId": "idle",
+    "states": [
+      {
+        "id": "idle",
+        "label": "Idle",
+        "screenTitle": "Choose a file",
+        "screenDescription": "Drop zone or file picker; size and type hints shown."
+      },
+      {
+        "id": "uploading",
+        "label": "Uploading",
+        "screenTitle": "Upload in progress",
+        "screenDescription": "Progress bar and cancel option."
+      },
+      {
+        "id": "success",
+        "label": "Success",
+        "screenTitle": "Upload complete",
+        "screenDescription": "File name, size, and link to view or share.",
+        "isTerminal": true
+      },
+      {
+        "id": "error",
+        "label": "Error",
+        "screenTitle": "Upload failed",
+        "screenDescription": "Error reason with retry or pick another file."
+      }
+    ],
+    "transitions": [
+      {
+        "id": "t_idle_uploading",
+        "from": "idle",
+        "to": "uploading",
+        "label": "Start upload"
+      },
+      {
+        "id": "t_uploading_success",
+        "from": "uploading",
+        "to": "success",
+        "label": "Upload finished"
+      },
+      {
+        "id": "t_uploading_error",
+        "from": "uploading",
+        "to": "error",
+        "label": "Upload failed"
+      },
+      {
+        "id": "t_error_idle",
+        "from": "error",
+        "to": "idle",
+        "label": "Choose another file"
+      },
+      {
+        "id": "t_error_uploading",
+        "from": "error",
+        "to": "uploading",
+        "label": "Retry upload"
+      }
+    ]
+  }
+}

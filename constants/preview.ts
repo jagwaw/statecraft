@@ -1,0 +1,16 @@
+export const PREVIEW_COPY = {
+  panelTitle: 'Preview',
+  panelSubtitle: 'Walk the flow — only valid transitions from the current state are enabled.',
+  currentState: 'Current state',
+  history: 'History',
+  historyEmpty: 'At start',
+  reset: 'Reset preview',
+  actions: 'Available actions',
+  allTransitions: 'All transitions',
+  illegalHint: 'Disabled actions are illegal from the current state.',
+  illegalError: 'Illegal transition: that action is not allowed from the current state.',
+  keyboardHint: 'Arrow keys move between actions; Enter activates. Keys 1–9 trigger the numbered action.',
+  terminalNote: 'Terminal state — no further actions.',
+  loading: 'Loading preview…',
+  emptyFlow: 'No states to preview.',
+} as const

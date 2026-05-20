@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "flow": {
+    "id": "verification",
+    "name": "Verification",
+    "description": "Identity verification with review loop and resubmission path.",
+    "version": 1,
+    "initialStateId": "start",
+    "states": [
+      {
+        "id": "start",
+        "label": "Start",
+        "screenTitle": "Verify your identity",
+        "screenDescription": "Overview of steps and required documents."
+      },
+      {
+        "id": "document_upload",
+        "label": "Document upload",
+        "screenTitle": "Upload documents",
+        "screenDescription": "ID photo and proof of address capture."
+      },
+      {
+        "id": "reviewing",
+        "label": "Reviewing",
+        "screenTitle": "Under review",
+        "screenDescription": "Estimated wait time; notifications optional."
+      },
+      {
+        "id": "approved",
+        "label": "Approved",
+        "screenTitle": "Verification approved",
+        "screenDescription": "Confirmation and next steps in the product.",
+        "isTerminal": true
+      },
+      {
+        "id": "rejected",
+        "label": "Rejected",
+        "screenTitle": "Verification needs attention",
+        "screenDescription": "Reason codes and how to fix and resubmit."
+      }
+    ],
+    "transitions": [
+      {
+        "id": "t_start_upload",
+        "from": "start",
+        "to": "document_upload",
+        "label": "Begin verification"
+      },
+      {
+        "id": "t_upload_reviewing",
+        "from": "document_upload",
+        "to": "reviewing",
+        "label": "Submit for review"
+      },
+      {
+        "id": "t_review_approved",
+        "from": "reviewing",
+        "to": "approved",
+        "label": "Approved"
+      },
+      {
+        "id": "t_review_rejected",
+        "from": "reviewing",
+        "to": "rejected",
+        "label": "Rejected"
+      },
+      {
+        "id": "t_rejected_upload",
+        "from": "rejected",
+        "to": "document_upload",
+        "label": "Resubmit documents"
+      }
+    ]
+  }
+}

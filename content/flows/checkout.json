@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "flow": {
+    "id": "checkout",
+    "name": "Checkout",
+    "description": "Generic multi-step purchase flow with payment failure recovery.",
+    "version": 1,
+    "initialStateId": "cart",
+    "states": [
+      {
+        "id": "cart",
+        "label": "Cart",
+        "screenTitle": "Review your cart",
+        "screenDescription": "Items, quantities, and subtotal before shipping."
+      },
+      {
+        "id": "shipping",
+        "label": "Shipping",
+        "screenTitle": "Enter shipping details",
+        "screenDescription": "Address and delivery method selection."
+      },
+      {
+        "id": "payment",
+        "label": "Payment",
+        "screenTitle": "Payment method",
+        "screenDescription": "Card or wallet; amount due shown."
+      },
+      {
+        "id": "processing",
+        "label": "Processing",
+        "screenTitle": "Processing payment",
+        "screenDescription": "Spinner or progress while charge runs."
+      },
+      {
+        "id": "confirmation",
+        "label": "Confirmation",
+        "screenTitle": "Order confirmed",
+        "screenDescription": "Receipt summary and next steps.",
+        "isTerminal": true
+      },
+      {
+        "id": "payment_failed",
+        "label": "Payment failed",
+        "screenTitle": "Payment could not be completed",
+        "screenDescription": "Error message with retry or edit payment options."
+      }
+    ],
+    "transitions": [
+      {
+        "id": "t_cart_shipping",
+        "from": "cart",
+        "to": "shipping",
+        "label": "Continue to shipping"
+      },
+      {
+        "id": "t_shipping_payment",
+        "from": "shipping",
+        "to": "payment",
+        "label": "Continue to payment"
+      },
+      {
+        "id": "t_payment_processing",
+        "from": "payment",
+        "to": "processing",
+        "label": "Place order"
+      },
+      {
+        "id": "t_processing_confirmation",
+        "from": "processing",
+        "to": "confirmation",
+        "label": "Payment succeeded"
+      },
+      {
+        "id": "t_processing_failed",
+        "from": "processing",
+        "to": "payment_failed",
+        "label": "Payment declined"
+      },
+      {
+        "id": "t_failed_payment",
+        "from": "payment_failed",
+        "to": "payment",
+        "label": "Try another card"
+      },
+      {
+        "id": "t_failed_shipping",
+        "from": "payment_failed",
+        "to": "shipping",
+        "label": "Edit shipping"
+      }
+    ]
+  }
+}
