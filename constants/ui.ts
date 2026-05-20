@@ -1,8 +1,21 @@
 export const APP_COPY = {
   title: 'Statecraft',
   tagline: 'Model states and transitions before you build the UI.',
-  phaseLabel: 'Flow modeling demo',
+  linksNavLabel: 'Project links',
 } as const
+
+export const PROJECT_LINKS = [
+  {
+    id: 'live-demo',
+    label: 'Live demo',
+    href: 'https://statecraft-lyart.vercel.app/',
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    href: 'https://github.com/jagwaw/statecraft',
+  },
+] as const
 
 export const FLOW_STORE_COPY = {
   loadSuccess: 'Flow loaded from browser storage.',

@@ -1,5 +1,7 @@
 # Statecraft
 
+**Live demo:** [statecraft-lyart.vercel.app](https://statecraft-lyart.vercel.app/) · **Source:** [github.com/jagwaw/statecraft](https://github.com/jagwaw/statecraft)
+
 **Thesis:** Most broken product UI is bad state modeling, not bad CSS.
 
 ## Problem
